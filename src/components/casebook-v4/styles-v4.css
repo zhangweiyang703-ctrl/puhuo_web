@@ -1,0 +1,330 @@
+/* ===== V4 · 实体书 + 全幅 VideoTexture + 独立中文浮层 ===== */
+.v4stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #120d0a;
+  color: #f3ede2;
+}
+.v4stage[data-state="CLOSED"],
+.v4stage[data-state="HOVER_PREVIEW"] {
+  cursor: pointer;
+}
+
+/* 3D 与 CSS3D 同步层 */
+.v4-shell-host {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 620ms ease;
+}
+.v4stage[data-state="FOCUSED"] .v4-shell-host,
+.v4stage[data-state="OPENING"] .v4-shell-host,
+.v4stage[data-state="OPENED"] .v4-shell-host,
+.v4stage[data-state="CLOSING"] .v4-shell-host {
+  opacity: 1;
+}
+.v4-webgl {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 1;
+}
+.v4-css3d {
+  position: absolute !important;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.v4-overlay-plane {
+  pointer-events: none !important;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: transparent;
+}
+.v4-source-video {
+  position: fixed;
+  left: -10px;
+  bottom: -10px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 封面：保留既有 MiniMax 实拍感氛围，不做程序化替代 */
+.v4-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    opacity 700ms ease,
+    transform 900ms cubic-bezier(.22, 1, .36, 1),
+    filter 700ms ease;
+  transform: scale(1);
+}
+.v4-cover video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v4-cover-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 88% at 22% 44%, rgba(4, 8, 8, .24), transparent 58%),
+    linear-gradient(90deg, rgba(4, 7, 7, .72), rgba(4, 7, 7, .25) 48%, rgba(3, 5, 6, .62));
+}
+.v4-cover-text {
+  position: absolute;
+  left: clamp(6.5vw, 11vw, 170px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 18px;
+  max-width: min(45vw, 610px);
+}
+.v4-cover-text .v4-logo {
+  font-size: 12px;
+  letter-spacing: .45em;
+  color: rgba(243, 234, 219, .9);
+}
+.v4-cover-text h1 {
+  margin: 0;
+  font-size: clamp(32px, 4.45vw, 62px);
+  line-height: 1.28;
+  letter-spacing: .085em;
+  font-weight: 700;
+  text-shadow: 0 3px 28px rgba(0, 0, 0, .48);
+}
+.v4-cover-text p {
+  margin: 8px 0 0;
+  font-size: clamp(12px, 1.08vw, 15px);
+  letter-spacing: .28em;
+  color: rgba(243, 234, 219, .82);
+}
+.v4-cover-text em {
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: .35em;
+  color: rgba(243, 234, 219, .65);
+  opacity: .42;
+  transition: opacity .4s ease;
+}
+.v4stage[data-state="HOVER_PREVIEW"] .v4-cover {
+  transform: scale(1.026);
+  filter: brightness(1.065) saturate(1.03);
+}
+.v4stage[data-state="HOVER_PREVIEW"] .v4-cover-text em {
+  opacity: 1;
+}
+.v4stage[data-state="FOCUSED"] .v4-cover {
+  opacity: .12;
+  transform: scale(1.1);
+  filter: brightness(.76) saturate(1.04);
+}
+.v4stage[data-state="OPENING"] .v4-cover,
+.v4stage[data-state="OPENED"] .v4-cover,
+.v4stage[data-state="CLOSING"] .v4-cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CSS3D 中文浮层。宿主由 BookShellV4 创建，5800×3800 后按 0.001 缩放。 */
+.v4-overlay-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: #f6f1e8;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  pointer-events: none;
+}
+.v4-overlay-title-block {
+  position: absolute;
+  left: 5.6%;
+  top: 18%;
+  z-index: 3;
+  display: grid;
+  width: 39%;
+  gap: 32px;
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 820ms ease,
+    transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+.v4-overlay-content[data-active="true"] .v4-overlay-title-block {
+  opacity: 1;
+  transform: none;
+  transition-delay: .08s;
+}
+.v4-chapter {
+  font-size: 72px;
+  letter-spacing: .2em;
+  color: rgba(246, 241, 232, .82);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 650ms ease,
+    transform 700ms cubic-bezier(.22, 1, .36, 1);
+}
+.v4-overlay-content[data-active="true"] .v4-chapter {
+  opacity: 1;
+  transform: none;
+  transition-delay: .05s;
+}
+.v4-overlay-content h2 {
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  font-size: 230px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-shadow: 0 5px 48px rgba(1, 5, 11, .62);
+}
+.v4-overlay-content h2 span {
+  opacity: 0;
+  transform: translate3d(0, 54px, 0);
+  transition:
+    opacity 820ms ease,
+    transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+.v4-overlay-content[data-active="true"] h2 span {
+  opacity: 1;
+  transform: none;
+}
+.v4-overlay-subtitle {
+  margin: 8px 0 0;
+  font-size: 88px;
+  letter-spacing: .175em;
+  color: rgba(246, 241, 232, .88);
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 720ms ease,
+    transform 800ms cubic-bezier(.22, 1, .36, 1);
+}
+.v4-overlay-content[data-active="true"] .v4-overlay-subtitle {
+  opacity: 1;
+  transform: none;
+  transition-delay: .68s;
+}
+.v4-overlay-note {
+  position: absolute;
+  right: 6.1%;
+  bottom: 11%;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: end;
+  gap: 34px;
+  width: 37%;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 780ms ease,
+    transform 850ms cubic-bezier(.22, 1, .36, 1);
+}
+.v4-overlay-content[data-active="true"] .v4-overlay-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: .9s;
+}
+.v4-note-rule {
+  display: block;
+  height: 3px;
+  background: rgba(196, 216, 236, .76);
+}
+.v4-overlay-note p {
+  margin: 0;
+  font-size: 70px;
+  line-height: 1.58;
+  letter-spacing: .075em;
+  color: rgba(246, 241, 232, .77);
+  text-shadow: 0 3px 32px rgba(1, 5, 11, .58);
+}
+.v4-overlay-meta {
+  position: absolute;
+  left: 5.5%;
+  right: 5.5%;
+  bottom: 5.2%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 54px;
+  letter-spacing: .23em;
+  color: rgba(246, 241, 232, .63);
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.v4-overlay-content[data-active="true"] .v4-overlay-meta {
+  opacity: 1;
+  transition-delay: 1.05s;
+}
+.v4-logo {
+  font-weight: 700;
+  letter-spacing: .34em;
+  color: #f6f1e8;
+}
+
+/* 克制的固定控制层，不进入书页摄影空间 */
+.v4-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 2.4%;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+  color: rgba(238, 231, 219, .82);
+  font-size: 10.5px;
+  letter-spacing: .17em;
+}
+.v4-toolbar-label {
+  margin-right: 6px;
+}
+.v4-toolbar button {
+  border: 1px solid rgba(238, 231, 219, .24);
+  border-radius: 999px;
+  background: rgba(10, 8, 6, .42);
+  color: rgba(238, 231, 219, .88);
+  padding: 6px 13px;
+  font-size: 10.5px;
+  letter-spacing: .13em;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition:
+    background .25s ease,
+    border-color .25s ease;
+}
+.v4-toolbar button:hover:not(:disabled) {
+  background: rgba(17, 13, 10, .68);
+  border-color: rgba(238, 231, 219, .42);
+}
+.v4-toolbar button:disabled {
+  opacity: .34;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .v4-cover-text {
+    left: 8vw;
+    right: 8vw;
+    max-width: none;
+  }
+  .v4-toolbar {
+    width: calc(100% - 28px);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

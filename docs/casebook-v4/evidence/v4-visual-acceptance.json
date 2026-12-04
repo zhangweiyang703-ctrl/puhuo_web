@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-11-18T14:17:02.903Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "states": {
+    "cover": "CLOSED",
+    "hover": "HOVER_PREVIEW",
+    "focused": "FOCUSED",
+    "opening": "OPENING",
+    "opened": "OPENED",
+    "closing": "CLOSING",
+    "closedAfterTurn": "CLOSED",
+    "reopened": "OPENED"
+  },
+  "video": {
+    "first": {
+      "src": "/assets/case-videos/ai-service-left.mp4",
+      "readyState": 4,
+      "paused": false,
+      "currentTime": 3.409109,
+      "networkState": 1
+    },
+    "canvasSignatureFirst": "ac945df3342fc9616068ee658701c7000dd54e6b",
+    "second": {
+      "src": "/assets/case-videos/ai-service-left.mp4",
+      "readyState": 4,
+      "paused": false,
+      "currentTime": 5.534741,
+      "networkState": 1
+    },
+    "canvasSignatureSecond": "e8ea55f572e08a0b450fdd800681da83f8ab59a8",
+    "timeAdvanced": true,
+    "playing": true,
+    "renderFramesChanged": true,
+    "pauseOnTurn": {
+      "src": "/assets/case-videos/ai-service-left.mp4",
+      "readyState": 4,
+      "paused": true,
+      "currentTime": 5.915507,
+      "networkState": 1
+    },
+    "released": {
+      "sourceElementCount": 0,
+      "metric": {
+        "src": "/assets/case-videos/ai-service-left.mp4",
+        "readyState": 4,
+        "paused": true,
+        "currentTime": 5.915507,
+        "networkState": 1
+      }
+    },
+    "resumedFirst": {
+      "src": "/assets/case-videos/ai-service-left.mp4",
+      "readyState": 4,
+      "paused": false,
+      "currentTime": 1.279212,
+      "networkState": 1
+    },
+    "resumedSecond": {
+      "src": "/assets/case-videos/ai-service-left.mp4",
+      "readyState": 4,
+      "paused": false,
+      "currentTime": 3.138291,
+      "networkState": 1
+    },
+    "resumeSucceeded": true
+  },
+  "network": {
+    "assets": [
+      "200 main-app-78e6246992a6db2c.js",
+      "200 webpack-2402479555b38486.js",
+      "200 998965ace8da6c1b.css",
+      "200 page-5fa4855e17c0ec86.js",
+      "200 117-0fd0ba175e273ae1.js",
+      "200 fd9d1056-c8458231773971cb.js",
+      "200 d8f8133d79f68af8.css",
+      "200 368.cb394de5392fa7a5.js",
+      "200 573.e50fe6dd046c10a7.js",
+      "200 b536a0f1.1249f719d932f90b.js",
+      "206 ambient.mp4",
+      "200 desk_walnut_placeholder.jpg",
+      "200 puhuo_open_book_v1.glb",
+      "200 puhuo_closed_book_v1.glb",
+      "200 puhuo_turning_page_v1.glb",
+      "206 ai-service-left.mp4"
+    ],
+    "failed": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stage": {
+    "openProgress": 1,
+    "spreadWidthFill": 0.7865049537962391,
+    "spreadHeightFill": 0.7905826103671802,
+    "modelsReady": true
+  },
+  "dom": {
+    "webglCanvas": true,
+    "css3dLayer": true,
+    "overlay": true,
+    "playingVideos": 1,
+    "loadedVideoElements": 2,
+    "caseSourceIsHidden": true,
+    "forbiddenText": false
+  },
+  "ambientAfterClose": {
+    "paused": false,
+    "currentTime": 2.172144
+  }
+}

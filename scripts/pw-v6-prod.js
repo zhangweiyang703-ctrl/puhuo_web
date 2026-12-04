@@ -1,0 +1,20 @@
+const { chromium } = require("playwright");
+(async () => {
+  const browser = await chromium.launch({ channel: "msedge", headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto("http://localhost:3000/?view=m1", { waitUntil: "load", timeout: 45000 });
+  await page.waitForTimeout(5000);
+  const closed = await page.evaluate(() => !!document.querySelector(".m1-book-closed"));
+  await page.mouse.click(720, 450); await page.waitForTimeout(3000);
+  const opened = await page.evaluate(() => document.querySelectorAll(".stf__item").length);
+  const toc = await page.evaluate(() => document.body.innerText.includes("目 录"));
+  await page.locator(".pf-hotzone-r").click(); await page.waitForTimeout(1700);
+  const ch1 = await page.evaluate(() => document.body.innerText.includes("予人以火"));
+  await page.keyboard.press("ArrowRight"); await page.waitForTimeout(1600);
+  const ch2 = await page.evaluate(() => document.body.innerText.includes("对话即服务"));
+  const close = await page.locator(".m1-close").click().then(() => true).catch(() => false);
+  await page.waitForTimeout(2200);
+  const back = await page.evaluate(() => !!document.querySelector(".m1-book-closed"));
+  console.log(JSON.stringify({ prod: true, closed, opened16: opened === 16, toc, ch1, ch2, closeBtn: close, closedBack: back }));
+  await browser.close();
+})().catch(e => { console.error("FATAL", e.message); process.exit(1); });

@@ -1,0 +1,32 @@
+{
+  "book": {
+    "status": 200,
+    "bodyLength": 137,
+    "applicationError": false,
+    "errors": []
+  },
+  "m1": {
+    "status": 200,
+    "bodyLength": 137,
+    "applicationError": false,
+    "errors": []
+  },
+  "cases-v2": {
+    "status": 200,
+    "bodyLength": 60,
+    "applicationError": false,
+    "errors": []
+  },
+  "cases-v3": {
+    "status": 200,
+    "bodyLength": 6,
+    "applicationError": false,
+    "errors": []
+  },
+  "cases-v4": {
+    "status": 200,
+    "bodyLength": 55,
+    "applicationError": false,
+    "errors": []
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.npm-cache/
+.npm-cache2/
+.playwright-browsers/
+tsconfig.tsbuildinfo
+*.log

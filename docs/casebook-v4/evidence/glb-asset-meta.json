@@ -1,0 +1,76 @@
+{
+  "verifiedAt": "2026-11-18T14:17:57.967Z",
+  "format": "glTF 2.0 GLB",
+  "animations": 0,
+  "assets": [
+    {
+      "file": "puhuo_closed_book_v1.glb",
+      "size": [
+        3.4149999171495438,
+        0.5090000078827143,
+        4.579999923706055
+      ],
+      "center": [
+        1.6324999555945396,
+        0.24450000416487455,
+        0
+      ],
+      "meshCount": 31,
+      "keyNodes": [
+        "BOOK_CLOSED_ROOT",
+        "CLOSED_FRONT_COVER_PIVOT",
+        "CLOSED_FRONT_COVER",
+        "CLOSED_COVER_ART",
+        "CLOSED_SPINE"
+      ],
+      "bytes": 2721464,
+      "sha256": "d089fb019901199ab325af06a93aeafc6f818e8489fefd1d185b532afe98177a"
+    },
+    {
+      "file": "puhuo_open_book_v1.glb",
+      "size": [
+        6.579999923706055,
+        0.365999985486269,
+        4.539999961853027
+      ],
+      "center": [
+        0,
+        0.16299999319016933,
+        0
+      ],
+      "meshCount": 54,
+      "keyNodes": [
+        "BOOK_OPEN_ROOT",
+        "BOOK_SPINE",
+        "VIDEO_SURFACE_LEFT",
+        "VIDEO_SURFACE_RIGHT",
+        "GUTTER_SHADOW",
+        "GOLD_HINGE_LINE_LEFT",
+        "GOLD_HINGE_LINE_RIGHT"
+      ],
+      "bytes": 1347256,
+      "sha256": "2c8545cc561f8c76198a1985dca32859d6fa51a98bc8dfa14c4cf2e184bf5325"
+    },
+    {
+      "file": "puhuo_turning_page_v1.glb",
+      "size": [
+        3.0000001192092896,
+        0.05199999921023846,
+        4.260000228881836
+      ],
+      "center": [
+        1.6300000548362732,
+        0.3299999993816018,
+        0
+      ],
+      "meshCount": 1,
+      "keyNodes": [
+        "TURNING_PAGE_ROOT",
+        "TURNING_PAGE_PIVOT",
+        "TURNING_PAGE_SURFACE"
+      ],
+      "bytes": 528820,
+      "sha256": "ae019555c491be3e196018d908f111972a7e08bed044cceefa75119d0ccdf13e"
+    }
+  ]
+}
