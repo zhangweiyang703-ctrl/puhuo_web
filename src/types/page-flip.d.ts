@@ -47,5 +47,6 @@ declare module "page-flip" {
     destroy(): void;
     getCurrentPageIndex(): number;
     getPageCount(): number;
+    getState(): string;
   }
 }
